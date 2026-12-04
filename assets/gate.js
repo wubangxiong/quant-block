@@ -1,15 +1,15 @@
 /* =====================================================================
    量化方块 · 统一启动门禁
    1) 进入前必须填写用户自己的 DeepSeek API Key（仅存本机 localStorage）
-   2) 每次进入都会弹出作者 QQ 交流群 / QQ 号
-   3) 右下角常驻「API / 交流群」入口
+   2) 每次会话首次进入弹出作者微信二维码
+   3) 右下角常驻「API / 专业机构」入口
    ===================================================================== */
 (function () {
   'use strict';
 
   var LS_KEY = 'quant_bricks_ds_key';
-  var QQ_GROUP = '436722844';
-  var QQ_NUMBER = '207442662';
+  var SESSION_FLAG = 'quant_blocks_contact_shown';
+  var WECHAT_QR = 'assets/wechat-qr.png';
 
   /* ---------- 读取 / 保存 ---------- */
   function getDSKey() {
@@ -21,25 +21,6 @@
   function validKey(k) {
     return /^sk-[A-Za-z0-9_\-]{16,}$/.test(k);
   }
-  function copyTxt(t, btn) {
-    var done = function () {
-      if (!btn) return;
-      var old = btn.textContent;
-      btn.textContent = '✓ 已复制';
-      setTimeout(function () { btn.textContent = old; }, 1200);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(t).then(done).catch(function () { fallback(); });
-    } else { fallback(); }
-    function fallback() {
-      var ta = document.createElement('textarea');
-      ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); done(); } catch (e) {}
-      document.body.removeChild(ta);
-    }
-  }
-
   /* ---------- 样式 ---------- */
   function injectStyle() {
     if (document.getElementById('dq-gate-style')) return;
@@ -75,18 +56,26 @@
       + '.dq-note a{color:var(--cyan,#00e5ff);text-decoration:none}'
       + '.dq-foot{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.08);text-align:center;font-size:10px;color:var(--dim,#5a6c96);letter-spacing:.5px}'
       + '.dq-foot b{color:var(--gold,#ffd60a);letter-spacing:1px}'
-      + '.dq-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;margin-top:10px;border-radius:10px;'
-      + 'background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)}'
-      + '.dq-row .k{font-size:10px;letter-spacing:1px;color:var(--dim,#5a6c96);font-family:var(--fontH,Orbitron),sans-serif}'
-      + '.dq-row .v{display:flex;align-items:center;gap:9px;font-family:Consolas,monospace;font-size:16px;font-weight:700;color:var(--gold,#ffd60a);letter-spacing:1px}'
-      + '.dq-copy{background:rgba(var(--cyan-rgb,0,229,255),.12);border:1px solid rgba(var(--cyan-rgb,0,229,255),.35);color:var(--cyan,#00e5ff);'
-      + 'font-size:10px;padding:4px 9px;border-radius:6px;cursor:pointer;transition:.2s;white-space:nowrap}'
-      + '.dq-copy:hover{background:rgba(var(--cyan-rgb,0,229,255),.22)}'
+      + '.dq-qrbox{position:relative;margin:14px auto 20px;width:min(210px,58vw);padding:8px;border-radius:14px;background:#fff;box-shadow:0 10px 34px rgba(0,0,0,.38)}'
+      + '.dq-qrbox img{display:block;width:100%;border-radius:6px}'
+      + '.dq-qrtip{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);white-space:nowrap;'
+      + 'background:linear-gradient(90deg,#07c160,#0aa85a);color:#fff;font-size:9.5px;letter-spacing:.6px;'
+      + 'padding:3px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(7,193,96,.35)}'
+      + '.dq-hook{margin:2px 0 12px;padding:11px 14px;border-radius:12px;text-align:left;'
+      + 'background:linear-gradient(135deg,rgba(var(--cyan-rgb,0,229,255),.13),rgba(255,47,214,.09));'
+      + 'border:1px solid rgba(var(--cyan-rgb,0,229,255),.3);box-shadow:inset 0 0 22px rgba(var(--cyan-rgb,0,229,255),.06)}'
+      + '.dq-hook b{display:block;font-family:var(--fontH,Orbitron),sans-serif;font-size:13px;letter-spacing:1px;color:#fff}'
+      + '.dq-hook span{display:block;margin-top:5px;font-size:10.5px;line-height:1.7;color:var(--text2,#9db4e0)}'
+      + '.dq-trust{display:flex;flex-direction:column;gap:6px;margin:0 0 10px;padding:10px 13px;border-radius:10px;'
+      + 'background:rgba(7,193,96,.06);border:1px solid rgba(7,193,96,.18)}'
+      + '.dq-trust div{display:flex;gap:7px;align-items:flex-start;font-size:11px;line-height:1.55;color:var(--text2,#9db4e0)}'
+      + '.dq-trust b{flex:none;color:#07c160;font-weight:700}'
+      + '.dq-risk{text-align:center;font-size:9px;line-height:1.7;color:rgba(90,108,150,.85);margin-top:10px}'
       + '.dq-float{position:fixed;right:14px;bottom:72px;z-index:9990;display:flex;flex-direction:column;gap:7px;align-items:flex-end}'
       + '.dq-float button{border:1px solid var(--border,rgba(0,229,255,.2));background:rgba(var(--bg-rgb,5,8,20),.78);color:var(--text2,#9db4e0);'
       + 'font-size:10px;letter-spacing:1px;padding:6px 10px;border-radius:999px;cursor:pointer;backdrop-filter:blur(8px);transition:.22s}'
       + '.dq-float button:hover{color:var(--cyan,#00e5ff);border-color:var(--cyan,#00e5ff);box-shadow:0 0 14px rgba(var(--cyan-rgb,0,229,255),.3)}'
-      + '@media(max-width:520px){.dq-card{padding:22px 20px 18px}.dq-row .v{font-size:14px}}';
+      + '@media(max-width:520px){.dq-card{padding:20px 16px 16px}.dq-qrbox{width:min(200px,66vw)}}';
     var st = document.createElement('style');
     st.id = 'dq-gate-style';
     st.textContent = css;
@@ -115,7 +104,7 @@
       +   '<button class="dq-btn" id="dqKeySave">保存并进入 →</button>'
       +   '<div class="dq-note">Key 只保存在本机浏览器 localStorage，不会上传到任何服务器 · '
       +     '<a href="https://platform.deepseek.com" target="_blank" rel="noopener">获取 Key ↗</a></div>'
-      +   '<div class="dq-foot">技术交流 · QQ 群 <b>' + QQ_GROUP + '</b> · 作者 QQ <b>' + QQ_NUMBER + '</b></div>'
+      +   '<div class="dq-foot">使用问题 / 量化交流：右下角「📈 专业机构」</div>'
       + '</div>';
     document.body.appendChild(el);
     document.getElementById('dqKeySave').onclick = function () {
@@ -156,7 +145,7 @@
     if (el) el.classList.remove('show');
   }
 
-  /* ---------- QQ 弹窗（每次进入都弹） ---------- */
+  /* ---------- 微信弹窗（每次会话首次进入弹） ---------- */
   function ensureContact() {
     var el = document.getElementById('dqContact');
     if (el) return el;
@@ -166,17 +155,20 @@
       + '<div class="dq-card">'
       +   '<div class="dq-badge">✓</div>'
       +   '<div class="dq-title">欢迎使用量化方块</div>'
-      +   '<div class="dq-sub">真实日线回测 · 收益像俄罗斯方块一样堆叠<br>遇到问题或想交流量化，欢迎加入作者交流群</div>'
-      +   '<div class="dq-row"><div><div class="k">QQ 交流群</div><div class="v">' + QQ_GROUP + '</div></div>'
-      +     '<button class="dq-copy" id="dqCopyG">复制群号</button></div>'
-      +   '<div class="dq-row"><div><div class="k">作者 QQ</div><div class="v">' + QQ_NUMBER + '</div></div>'
-      +     '<button class="dq-copy" id="dqCopyQ">复制 QQ</button></div>'
-      +   '<button class="dq-btn" id="dqContactOk">开始使用 →</button>'
-      +   '<div class="dq-note">加群可获取后续更新 · 反馈 Bug · 交流策略</div>'
+      +   '<div class="dq-sub">这是一版娱乐化的策略收益演示，把回测结果做成方块堆着玩，直观、好懂。<br>策略逻辑与回测代码全部开源，可自行核对。</div>'
+      +   '<div class="dq-hook"><b>想体验专业机构量化？</b>'
+      +     '<span>扫码交流，免费体验专业机构量化。</span></div>'
+      +   '<div class="dq-qrbox"><img src="' + WECHAT_QR + '" alt="微信二维码">'
+      +     '<span class="dq-qrtip">微信扫码 · 专业机构量化交流</span></div>'
+      +   '<div class="dq-trust">'
+      +     '<div><b>✓</b><span>开源代码可查，回测过程可复现</span></div>'
+      +     '<div><b>✓</b><span>可交流策略研究与回测方法（历史案例，仅供研究）</span></div>'
+      +     '<div><b>✓</b><span>如后续提供投顾类服务，由持牌机构在合规前提下开展</span></div>'
+      +   '</div>'
+      +   '<button class="dq-btn" id="dqContactOk">先玩娱乐版 →</button>'
+      +   '<div class="dq-risk">本项目为开源技术演示，不构成荐股；如需投顾类服务请核验对方持牌资质。本页面不构成任何投资建议，历史回测不代表未来收益，市场有风险。</div>'
       + '</div>';
     document.body.appendChild(el);
-    document.getElementById('dqCopyG').onclick = function () { copyTxt(QQ_GROUP, this); };
-    document.getElementById('dqCopyQ').onclick = function () { copyTxt(QQ_NUMBER, this); };
     document.getElementById('dqContactOk').onclick = hideContact;
     el.addEventListener('click', function (e) { if (e.target === el) hideContact(); });
     return el;
@@ -184,6 +176,7 @@
   function showContact() {
     injectStyle();
     ensureContact().classList.add('show');
+    try { sessionStorage.setItem(SESSION_FLAG, '1'); } catch (e) {}
   }
   function hideContact() {
     var el = document.getElementById('dqContact');
@@ -196,10 +189,10 @@
     var box = document.createElement('div');
     box.id = 'dqFloat';
     box.className = 'dq-float';
-    box.innerHTML = '<button id="dqFloatApi">🔑 API</button><button id="dqFloatQq">📮 交流群</button>';
+    box.innerHTML = '<button id="dqFloatApi">🔑 API</button><button id="dqFloatWx">📈 专业机构</button>';
     document.body.appendChild(box);
     document.getElementById('dqFloatApi').onclick = openKeyGate;
-    document.getElementById('dqFloatQq').onclick = function () { showContact(); };
+    document.getElementById('dqFloatWx').onclick = function () { showContact(); };
   }
 
   /* ---------- 启动 ---------- */
@@ -208,7 +201,9 @@
     if (!getDSKey()) {
       openKeyGate();
     } else {
-      showContact();
+      var shown = false;
+      try { shown = sessionStorage.getItem(SESSION_FLAG) === '1'; } catch (e) {}
+      if (!shown) showContact();
     }
     injectFloat();
   }
