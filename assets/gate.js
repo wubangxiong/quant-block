@@ -2,7 +2,7 @@
    量化方块 · 统一启动门禁
    1) 进入前必须填写用户自己的 DeepSeek API Key（仅存本机 localStorage）
    2) 每次会话首次进入弹出作者微信二维码
-   3) 右下角常驻「API / 专业机构」入口
+   3) 右下角常驻「API / 专业量化」入口
    ===================================================================== */
 (function () {
   'use strict';
@@ -109,7 +109,7 @@
       +   '<button class="dq-btn" id="dqKeySave">保存并进入 →</button>'
       +   '<div class="dq-note">Key 只保存在本机浏览器 localStorage，不会上传到任何服务器 · '
       +     '<a href="https://platform.deepseek.com" target="_blank" rel="noopener">获取 Key ↗</a></div>'
-      +   '<div class="dq-foot">使用问题 / 量化交流：右下角「📈 专业机构」</div>'
+      +   '<div class="dq-foot">使用问题 / 量化交流：右下角「📈 专业量化」</div>'
       + '</div>';
     document.body.appendChild(el);
     document.getElementById('dqKeySave').onclick = function () {
@@ -161,8 +161,8 @@
       +   '<div class="dq-badge">✓</div>'
       +   '<div class="dq-title">欢迎使用量化方块</div>'
       +   '<div class="dq-sub">这是一版娱乐化的策略收益演示，把回测结果做成方块堆着玩，直观、好懂。<br>策略逻辑与回测代码全部开源，可自行核对。</div>'
-      +   '<div class="dq-hook"><b>想体验专业机构量化？</b>'
-      +     '<span>扫码交流，免费体验专业机构量化。</span></div>'
+      +   '<div class="dq-hook"><b>想体验专业量化量化？</b>'
+      +     '<span>扫码交流，免费体验专业量化量化。</span></div>'
       +   '<div class="dq-qrbox"><img src="' + WECHAT_QR + '" alt="QQ群二维码">'
       +     '<span class="dq-qrtip">QQ扫码 · WGG股票量化VIP群</span></div>'
       +   '<div class="dq-links">'
@@ -172,7 +172,7 @@
       +   '<div class="dq-trust">'
       +     '<div><b>✓</b><span>开源代码可查，回测过程可复现</span></div>'
       +     '<div><b>✓</b><span>可交流策略研究与回测方法（历史案例，仅供研究）</span></div>'
-      +     '<div><b>✓</b><span>如后续提供投顾类服务，由持牌机构在合规前提下开展</span></div>'
+      +     '<div><b>✓</b><span>如后续提供投顾类服务，由持牌方在合规前提下开展</span></div>'
       +   '</div>'
       +   '<button class="dq-btn" id="dqContactOk">先玩娱乐版 →</button>'
       +   '<div class="dq-risk">本项目为开源技术演示，不构成荐股；如需投顾类服务请核验对方持牌资质。本页面不构成任何投资建议，历史回测不代表未来收益，市场有风险。</div>'
@@ -198,7 +198,7 @@
     var box = document.createElement('div');
     box.id = 'dqFloat';
     box.className = 'dq-float';
-    box.innerHTML = '<button id="dqFloatApi">🔑 API</button><button id="dqFloatWx">📈 专业机构</button>';
+    box.innerHTML = '<button id="dqFloatApi">🔑 API</button><button id="dqFloatWx">📈 专业量化</button>';
     document.body.appendChild(box);
     document.getElementById('dqFloatApi').onclick = openKeyGate;
     document.getElementById('dqFloatWx').onclick = function () { showContact(); };
