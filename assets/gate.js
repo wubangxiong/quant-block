@@ -56,8 +56,12 @@
       + '.dq-note a{color:var(--cyan,#00e5ff);text-decoration:none}'
       + '.dq-foot{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.08);text-align:center;font-size:10px;color:var(--dim,#5a6c96);letter-spacing:.5px}'
       + '.dq-foot b{color:var(--gold,#ffd60a);letter-spacing:1px}'
-      + '.dq-qrbox{position:relative;margin:14px auto 16px;width:min(206px,58vw);padding:0;border-radius:16px;background:transparent;box-shadow:0 12px 34px rgba(0,0,0,.5)}'
+      + '.dq-qrrow{display:flex;justify-content:center;align-items:stretch;gap:12px;margin:14px auto 16px}'
+      + '.dq-qrbox{position:relative;width:min(190px,46vw);padding:0;border-radius:16px;background:transparent;box-shadow:0 12px 30px rgba(0,0,0,.5)}'
       + '.dq-qrbox img{display:block;width:100%;height:auto;border-radius:16px}'
+      + '.dq-probox{position:relative;width:min(165px,40vw);border-radius:16px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.5)}'
+      + '.dq-probox img{display:block;width:100%;height:100%;object-fit:contain}'
+      + '.dq-protip{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;white-space:nowrap;background:linear-gradient(90deg,#12b7f5,#0a84ff);color:#fff;font-size:11px;letter-spacing:.4px;padding:4px 12px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.35)}'
       + '.dq-qrtip{position:relative;display:table;margin:9px auto 0;white-space:nowrap;'
       + 'background:linear-gradient(90deg,#12b7f5,#0a84ff);color:#fff;font-size:9.5px;letter-spacing:.6px;'
       + 'padding:3px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(18,183,245,.35)}'
@@ -80,7 +84,7 @@
       + '.dq-float button{border:1px solid var(--border,rgba(0,229,255,.2));background:rgba(var(--bg-rgb,5,8,20),.78);color:var(--text2,#9db4e0);'
       + 'font-size:10px;letter-spacing:1px;padding:6px 10px;border-radius:999px;cursor:pointer;backdrop-filter:blur(8px);transition:.22s}'
       + '.dq-float button:hover{color:var(--cyan,#00e5ff);border-color:var(--cyan,#00e5ff);box-shadow:0 0 14px rgba(var(--cyan-rgb,0,229,255),.3)}'
-      + '@media(max-width:520px){.dq-card{padding:20px 16px 16px}.dq-qrbox{width:min(200px,66vw)}}';
+      + '@media(max-width:520px){.dq-card{padding:20px 16px 16px}.dq-qrbox{width:min(168px,44vw)}.dq-probox{width:min(148px,38vw)}}';
     var st = document.createElement('style');
     st.id = 'dq-gate-style';
     st.textContent = css;
@@ -163,11 +167,14 @@
       +   '<div class="dq-sub">这是一版娱乐化的策略收益演示，把回测结果做成方块堆着玩，直观、好懂。<br>策略逻辑与回测代码全部开源，可自行核对。</div>'
       +   '<div class="dq-hook"><b>想体验专业量化？</b>'
       +     '<span>扫码交流，免费体验专业量化。</span></div>'
-      +   '<div class="dq-qrbox"><img src="' + WECHAT_QR + '" alt="QQ群二维码">'
-      +     '<span class="dq-qrtip">QQ扫码 · WGG股票量化VIP群</span></div>'
+      +   '<div class="dq-qrrow">'
+      +     '<div class="dq-qrbox"><img src="' + WECHAT_QR + '" alt="QQ群二维码">'
+      +       '<span class="dq-qrtip">QQ扫码 · WGG股票量化VIP群</span></div>'
+      +     '<div class="dq-probox"><img src="' + WECHAT_QR.replace(/wechat-qr\.png$/i, 'pro-software.jpg') + '" alt="本人自制实战专业量化软件">'
+      +       '<span class="dq-protip">本人自制实战专业量化软件</span></div>'
+      +   '</div>'
       +   '<div class="dq-links">'
-      +     '<a class="dq-link primary" href="https://quant-license-d8gfwz43a3904a644-1325780668.tcloudbaseapp.com/survey/" target="_blank" rel="noopener">问卷答题 · 领云开量化体验卡 →</a>'
-      +     '<a class="dq-link ghost" href="https://quant-license-d8gfwz43a3904a644-1325780668.tcloudbaseapp.com/survey/kb/index.html" target="_blank" rel="noopener">官方网站 · 了解更多</a>'
+      +     '<a class="dq-link primary" href="https://www.vwxm.com/links/4DE75AB2" target="_blank" rel="noopener">专业软件体验 →</a>'
       +   '</div>'
       +   '<div class="dq-trust">'
       +     '<div><b>✓</b><span>开源代码可查，回测过程可复现</span></div>'
