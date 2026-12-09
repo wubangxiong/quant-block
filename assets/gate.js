@@ -174,7 +174,7 @@
       +       '<span class="dq-protip">本人自制实战专业量化软件</span></div>'
       +   '</div>'
       +   '<div class="dq-links">'
-      +     '<a class="dq-link primary" href="https://www.vwxm.com/links/4DE75AB2" target="_blank" rel="noopener">专业软件体验 →</a>'
+      +     '<a class="dq-link primary" href="https://b23.tv/bprFPZA" target="_blank" rel="noopener">B站看教学视频 →</a>'
       +   '</div>'
       +   '<div class="dq-trust">'
       +     '<div><b>✓</b><span>开源代码可查，回测过程可复现</span></div>'
